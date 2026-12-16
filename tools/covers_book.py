@@ -291,9 +291,8 @@ def set_rule(store: Store, key: str, enabled: bool) -> dict:
     if row is None:
         known = ", ".join(r["key"] for r in store.db.execute(
             "SELECT key FROM dining_rules ORDER BY sort_order").fetchall())
-        raise CoversBookError(
-            f"unknown dining rule '{key}'. Known: {known or '(none seeded yet - run make demo '
-                                                          'or make run once first)'}")
+        hint = known or "(none seeded yet - run make demo or make run once first)"
+        raise CoversBookError(f"unknown dining rule '{key}'. Known: {hint}")
     store.db.execute("UPDATE dining_rules SET enabled=? WHERE key=?", (1 if enabled else 0, key))
     return {"key": key, "enabled": enabled}
 
